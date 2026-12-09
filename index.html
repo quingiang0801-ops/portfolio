@@ -64,8 +64,8 @@ html{scroll-snap-type:none}
 <script>
 /* Fixed-layout scaling: below 1300px wide, the whole page keeps its desktop layout and scales down */
 (()=>{const D=1300,r=document.documentElement;
-const fit=()=>{const w=innerWidth,z=Math.min(1,w/D);r.style.zoom=z;r.style.setProperty('--vw',(w/z/100)+'px');r.style.setProperty('--vh',(Math.min(innerHeight/z,D*0.72)/100)+'px')};
-fit();addEventListener('resize',fit);})();
+const fit=()=>{const w=innerWidth,m=w<760;r.classList.toggle('m',m);if(m){r.style.zoom=1;r.style.setProperty('--vw','1vw');r.style.setProperty('--vh','1vh');return}const z=Math.min(1,w/D);r.style.zoom=z;r.style.setProperty('--vw',(w/z/100)+'px');r.style.setProperty('--vh',(Math.min(innerHeight/z,D*0.72)/100)+'px')};
+fit();addEventListener('resize',fit);addEventListener('DOMContentLoaded',fit);addEventListener('load',fit);})();
 </script>
 </head>
 <body>
@@ -1150,7 +1150,7 @@ nav.nav .links{grid-column:2;justify-self:center}
 .pc-go{margin-top:14px}
 </style>
 <script id="lead-fit">
-(()=>{const fit=()=>{const bs=[...document.querySelectorAll('.pj-lead b')];if(!bs.length)return;
+(()=>{const fit=()=>{const bs=[...document.querySelectorAll('.pj-lead b')];if(!bs.length)return;if(document.documentElement.classList.contains('m')){bs.forEach(b=>b.style.fontSize='');return}
 bs.forEach(b=>b.style.fontSize='');let k=1;
 bs.forEach(b=>{const w=b.closest('.pj-info')?.clientWidth||0;const n=b.scrollWidth;if(w&&n>w)k=Math.min(k,(w-4)/n)});
 if(k<1)bs.forEach(b=>{b.style.fontSize=(parseFloat(getComputedStyle(b).fontSize)*k).toFixed(2)+'px'})};
@@ -1190,6 +1190,102 @@ nav.nav .lang-sw{grid-column:3;justify-self:end;display:flex;border:1.5px solid 
 .sk-flow span{flex:none}
 html[lang="vi"] .sk-flow{flex-wrap:wrap;row-gap:6px}
 .pj-pos span{white-space:nowrap}
+</style>
+<style id="mobile">
+/* ===== Phone layout (html.m is set by the scaling script below 760px) ===== */
+html.m{-webkit-text-size-adjust:100%}
+html.m body{overflow-x:hidden}
+html.m .dots{display:none!important}
+/* nav */
+html.m nav.nav .wrap{display:flex!important;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:8px 14px 0!important;gap:6px 10px}
+html.m nav.nav .logo{font-size:22px}
+html.m nav.nav .lang-sw{order:2}
+html.m nav.nav .links{order:3;width:calc(100% + 28px);margin:0 -14px;padding:4px 14px 8px;display:flex;flex-wrap:nowrap;gap:4px;overflow-x:auto;scrollbar-width:none;justify-content:flex-start}
+html.m nav.nav .links::-webkit-scrollbar{display:none}
+html.m nav.nav .links>a,html.m nav.nav .dd-btn{white-space:nowrap;font-size:13px;padding:7px 10px;flex:none}
+html.m .dd{position:static}
+html.m .dd-menu{position:fixed!important;left:10px!important;right:10px!important;top:96px!important;width:auto!important;transform:none!important;max-height:70vh;overflow:auto}
+/* panels */
+html.m section.panel,html.m header.cv{margin:8px!important;border-radius:20px}
+html.m section.panel{padding:26px 0 32px!important}
+html.m .wrap{padding-left:18px!important;padding-right:18px!important;margin-left:0!important;margin-right:0!important;max-width:none!important}
+html.m .knot svg{width:70px!important;height:auto}
+html.m .chap{font-size:11px!important}
+html.m .sec-t{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px;margin-bottom:18px!important}
+html.m .sec-t .caps{font-size:34px!important}
+html.m .sec-t .script{font-size:52px!important;line-height:1.05!important}
+/* cover: keep the desktop composition, scaled to the screen */
+html.m header.cv{height:calc((100vw - 16px) / 1.2)!important;min-height:0!important;max-height:none!important}
+html.m .cv-box{font-size:8px!important;padding:6px 12px 7px!important}
+html.m .cv-box b{font-size:13px!important}
+html.m .cv-box span{font-size:7px!important;letter-spacing:.14em!important}
+/* about */
+html.m .about,html.m #about .wrap{display:flex!important;flex-direction:column;gap:26px;height:auto!important}
+html.m .about>*{width:100%!important;max-width:100%!important;position:relative}
+html.m .ab-bg{display:none!important}
+html.m .facts,html.m .ab-tix{grid-template-columns:1fr!important;gap:10px!important}
+html.m #about .pull{font-size:22px!important}
+/* education */
+html.m .edu{grid-template-columns:1fr!important;gap:24px!important;width:100%!important}
+html.m .tl{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:10px!important}
+html.m .tl b{font-size:22px!important}
+html.m .tl span{font-size:12.5px!important}
+/* skills */
+html.m .skg{grid-template-columns:1fr!important;gap:14px!important;width:100%!important}
+html.m .skg>*{grid-column:auto!important;grid-row:auto!important}
+html.m .sk-flow{flex-wrap:wrap!important;row-gap:6px}
+html.m .tl-groups{flex-direction:column;gap:14px!important}
+html.m .tl-row{flex-wrap:wrap!important}
+/* experience overview: swipeable cards */
+html.m .ov-head{grid-template-columns:1fr!important;gap:12px!important}
+html.m .pcs-wrap .rope{display:none}
+html.m .pcs{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px!important;padding:10px 4px 16px!important;margin:0 -18px;padding-left:18px!important;padding-right:18px!important;scrollbar-width:none}
+html.m .pcs::-webkit-scrollbar{display:none}
+html.m .pc{flex:0 0 72%!important;max-width:280px;scroll-snap-align:center;rotate:0deg!important;translate:none!important;transform:none!important;animation:none!important}
+html.m .pc-clip{display:none}
+/* project pages */
+html.m .pj{display:flex!important;flex-direction:column;gap:22px!important}
+html.m .pj-info{order:-1;width:100%!important}
+html.m .pj-media{width:100%!important;transform:none!important;rotate:0deg!important}
+html.m .pj-num{font-size:52px!important;top:-8px!important;right:0!important;left:auto!important}
+html.m .pj-title{font-size:40px!important}
+html.m .pj-title.pj-long{font-size:30px!important}
+html.m .pj-pos{flex-direction:column;align-items:stretch;border-radius:14px!important;width:auto!important;max-width:100%}
+html.m .pj-pos span{justify-content:flex-start;padding:5px 12px!important;font-size:10px!important}
+html.m .pj-pos b{padding:6px 12px 8px!important}
+html.m .pj-pos b{font-size:16px!important;white-space:normal}
+html.m .pj-lead{max-width:none!important}
+html.m .pj-lead b{white-space:normal!important;width:auto!important;font-size:18px!important}
+html.m .pj-chips{flex-wrap:wrap!important}
+html.m .pj-chips span{font-size:11px!important}
+html.m .smp-row.pj-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+/* contact */
+html.m .contact .script{font-size:64px!important}
+html.m .contact .caps{font-size:40px!important}
+html.m .cts{flex-direction:column;align-items:stretch;gap:10px!important}
+html.m .cts a,html.m .cts span{text-align:center}
+html.m footer{padding:20px 0 28px}
+/* fixes v2 */
+html.m nav.nav{height:auto!important;background:color-mix(in srgb,var(--bg) 94%,transparent)!important}
+html.m header.cv{height:calc((100vw - 16px) / 1.5)!important}
+html.m section.panel{min-height:0!important;height:auto!important}
+html.m .pcs .pc:nth-child(n){opacity:1!important}
+html.m .pj-num{display:none!important}
+html.m .chap{text-align:left!important;justify-content:flex-start!important}
+html.m .tl-group{flex-direction:column;align-items:flex-start!important}
+html.m #skills .card.sk{padding:18px 16px!important;gap:12px}
+html.m #skills .card.sk .ic{flex:none}
+html.m .sk h3{font-size:19px}
+html.m .used{flex-wrap:wrap}
+html.m nav.nav .wrap{height:auto!important}
+html.m .cv-foot{font-size:16px!important}
+html.m .cv-foot.l{left:16px!important}
+html.m .cv-foot.r{right:16px!important}
+html.m .cv-title .t1{font-size:calc(13 * var(--vw,1vw))!important}
+html.m #cathifood .chap,html.m #eupromia .chap{width:auto!important;margin-left:0!important}
+
+html.m #about .seal,html.m #about [class*="badge"]{right:6px!important}
+
 </style>
 </body>
 </html>
