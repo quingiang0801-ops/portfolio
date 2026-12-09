@@ -436,7 +436,7 @@ footer .wrap{display:flex;justify-content:center;text-align:center;gap:12px;flex
 <p style="margin-top:18px;opacity:.85">Always open to meaningful collaborations, creative projects and opportunities to grow in marketing.</p>
 <div class="cts"><a href="mailto:hiquynhgiang@gmail.com">hiquynhgiang@gmail.com</a><a href="tel:+84368452452">(+84) 368 452 452</a><span>Ho Chi Minh City</span></div>
 </div></section>
-<footer><div class="wrap"><span>PHAM THI QUYNH GIANG · 2026</span></div></footer>
+<footer><div class="wrap"><nav class="ft-social" aria-label="Social profiles"><a href="https://www.facebook.com/quynhgiang24/" target="_blank" rel="noopener">Facebook</a><a href="https://www.instagram.com/qinzan.ieu/" target="_blank" rel="noopener">Instagram</a><a href="https://www.linkedin.com/in/pham-qu%E1%BB%B3nh-giang-946927436/" target="_blank" rel="noopener">LinkedIn</a></nav><span>PHAM THI QUYNH GIANG · 2026</span></div></footer>
 
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Pham Thi Quynh Giang","jobTitle":"Marketing Intern","worksFor":{"@type":"Organization","name":"DDP Solutions"},"alumniOf":{"@type":"CollegeOrUniversity","name":"FPT University"},"email":"mailto:hiquynhgiang@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Ho Chi Minh City","addressCountry":"VN"},"knowsAbout":["Marketing communications","Content marketing","SEO","Brand identity","Video production","Public relations"],"knowsLanguage":["Vietnamese","English","Chinese"]}</script>
 <script>
@@ -1152,5 +1152,11 @@ if(k<1)bs.forEach(b=>{b.style.fontSize=(parseFloat(getComputedStyle(b).fontSize)
 const fitT=()=>document.querySelectorAll('.pj-title.pj-long').forEach(t=>{t.style.fontSize='';const w=t.closest('.pj-info')?.clientWidth||0;if(w&&t.scrollWidth>w)t.style.fontSize=(parseFloat(getComputedStyle(t).fontSize)*(w-4)/t.scrollWidth).toFixed(2)+'px'});
 (document.fonts?.ready||Promise.resolve()).then(()=>{fit();fitT()});addEventListener('load',()=>{fit();fitT()});addEventListener('resize',()=>{fit();fitT()})})();
 </script>
+<style id="ft-social">
+footer .wrap{flex-direction:column;align-items:center}
+.ft-social{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.ft-social a{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#660005;text-decoration:none;border:1.5px solid #660005;border-radius:99px;padding:7px 16px;background:#FFF9EE;transition:background .2s,color .2s}
+.ft-social a:hover,.ft-social a:focus-visible{background:#660005;color:#FAF4D4}
+</style>
 </body>
 </html>
