@@ -130,6 +130,8 @@ fit();addEventListener('resize',fit);addEventListener('DOMContentLoaded',fit);ad
 <svg class="sc-clip" viewBox="0 0 40 100"><path d="M27 30V18a8 8 0 0 0-16 0v58a12 12 0 0 0 24 0V26" fill="none" stroke="#660005" stroke-width="4.5" stroke-linecap="round"/><path d="M19 30v44a4 4 0 0 0 8 0V40" fill="none" stroke="#660005" stroke-width="4.5" stroke-linecap="round"/></svg>
 <svg class="sc-heart" viewBox="0 0 100 90"><path d="M50 82C20 62 6 44 9 27 12 12 28 6 39 13c6 4 9 9 11 15 3-8 8-15 17-17 14-3 27 8 24 24-3 18-22 33-41 47" fill="#FFF3C4" stroke="#660005" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M28 30c2-6 6-9 11-9" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/></svg>
 <svg class="sc-shine" viewBox="0 0 60 60"><path d="M10 34 2 38M14 18 8 10M30 12 30 2" fill="none" stroke="#FFF9EE" stroke-width="5" stroke-linecap="round"/></svg>
+<svg class="sc-spark sc-s1" viewBox="0 0 100 100"><path d="M50 4c4 0 7 22 13 28s29 9 29 14-21 11-25 18-4 30-17 30-11-24-17-30S4 54 4 46s23-8 29-14S46 4 50 4z" fill="#FFF3C4" stroke="#660005" stroke-width="6"/></svg><svg class="sc-spark sc-s2" viewBox="0 0 100 100"><path d="M50 4c4 0 7 22 13 28s29 9 29 14-21 11-25 18-4 30-17 30-11-24-17-30S4 54 4 46s23-8 29-14S46 4 50 4z" fill="#FFF3C4" stroke="#660005" stroke-width="6"/></svg>
+<svg class="sc-dots" viewBox="0 0 120 60"><path d="M4 50C30 6 90 6 116 50" fill="none" stroke="#FFF9EE" stroke-width="4" stroke-linecap="round" stroke-dasharray="1 9"/></svg>
 <svg class="sc-loop" viewBox="0 0 160 60"><path d="M4 40c18-30 34-30 30-6s18 18 30-4 30-22 30 2-4 22 18 18 30-24 44-28" fill="none" stroke="#660005" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="1 0"/></svg>
 </div>
 <div class="cv-box cv-plate"><b>Creativity · Strategy · Data</b></div>
@@ -1304,8 +1306,8 @@ html.m .cv .cv-box.cv-plate span{font-size:8px!important;margin-top:4px!importan
 </style>
 <style id="cv-stars-pos">
 /* big stars follow the cover composition, which scales with the cover height (cqh) */
-.cv .cv-st.st1{display:block!important;width:5.4cqh!important;left:calc(50% - 61cqh)!important;right:auto!important;top:56%!important;bottom:auto!important;transform:rotate(-12deg)!important}
-.cv .cv-st.st2{display:block!important;width:4.5cqh!important;left:calc(50% + 56cqh)!important;right:auto!important;top:71%!important;bottom:auto!important;transform:rotate(14deg)!important}
+.cv .cv-st.st1{display:block!important;width:5.4cqh!important;left:calc(25% - 31cqh - 2.7cqh)!important;right:auto!important;top:44%!important;bottom:auto!important;transform:rotate(-12deg)!important}
+.cv .cv-st.st2{display:block!important;width:4.5cqh!important;left:calc(75% + 31cqh - 2.2cqh)!important;right:auto!important;top:71%!important;bottom:auto!important;transform:rotate(14deg)!important}
 .cv .cv-st.st3{display:none!important}
 /* small star stuck on the keyword plate */
 .cv .cv-box.cv-plate::after{content:"";position:absolute;width:clamp(14px,2em,30px);aspect-ratio:1;right:-.75em;top:-.85em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 4c4 0 7 22 13 28s29 9 29 14-21 11-25 18-4 30-17 30-11-24-17-30S4 54 4 46s23-8 29-14S46 4 50 4z' fill='%23FFF3C4' stroke='%23660005' stroke-width='5'/%3E%3C/svg%3E") center/contain no-repeat;filter:drop-shadow(0 3px 4px rgb(102 0 5/.25));transform:rotate(-8deg);animation:starfx 3.2s ease-in-out -2.2s infinite}
@@ -1321,9 +1323,9 @@ html.m .cv .cv-st.st2{width:17px!important;left:auto!important;right:5%!importan
 .sc-t1{left:calc(50% - 58cqh);top:84%;transform:rotate(36deg)}
 .sc-t2{left:calc(50% + 46cqh);top:84.5%;transform:rotate(-34deg)}
 .sc-clip{height:10cqh;width:4cqh;left:calc(50% + 50.5cqh);top:52%;transform:rotate(-8deg);filter:drop-shadow(0 2px 2px rgb(102 0 5/.2))}
-.sc-heart{width:7cqh;left:calc(50% - 74cqh);top:73%;transform:rotate(-12deg);filter:drop-shadow(0 4px 5px rgb(102 0 5/.22))}
+.sc-heart{width:7cqh;left:calc(25% - 31cqh - 3.5cqh);top:68%;transform:rotate(-12deg);filter:drop-shadow(0 4px 5px rgb(102 0 5/.22))}
 .sc-shine{display:none}
-.sc-loop{width:16cqh;left:calc(50% + 62cqh);top:58%;transform:rotate(-14deg);opacity:.85}
+.sc-loop{width:16cqh;left:calc(75% + 31cqh - 8cqh);top:42%;transform:rotate(-14deg);opacity:.85}
 @media (prefers-reduced-motion:no-preference){
  .cv-scrap>*{animation:inPop .6s cubic-bezier(.3,1.6,.5,1) both}
  .sc-t1,.sc-t2{animation-delay:1.3s!important}.sc-clip{animation-delay:1.45s!important}
@@ -1331,6 +1333,14 @@ html.m .cv .cv-st.st2{width:17px!important;left:auto!important;right:5%!importan
  .sc-shine{animation:inPop .5s ease 1.9s both,shineB 2.4s ease-in-out 2.4s infinite!important}
  .sc-loop{animation-delay:1.8s!important}
 }
+
+.sc-spark{width:2.6cqh;filter:drop-shadow(0 2px 3px rgb(102 0 5/.2))}
+.sc-s1{left:calc(25% - 31cqh + 4cqh);top:81%;transform:rotate(10deg)}
+.sc-s2{left:calc(75% + 31cqh + 4cqh);top:30%;transform:rotate(-8deg)}
+.sc-dots{width:14cqh;left:calc(25% - 31cqh - 7cqh);top:30%;transform:rotate(-10deg);opacity:.9}
+@media (prefers-reduced-motion:no-preference){.sc-spark{animation:inPop .5s cubic-bezier(.3,1.8,.5,1) 2s both,starfx 3.2s ease-in-out 2.5s infinite!important}.sc-s2{animation-delay:2.15s,3.3s!important}.sc-dots{animation-delay:1.9s!important}}
+html.m .sc-spark,html.m .sc-dots{display:none}
+@container (aspect-ratio < 1.62){.sc-loop,.sc-dots,.sc-s2{display:none}}
 @keyframes shineB{0%,100%{opacity:1}50%{opacity:.35}}
 html.m .sc-loop{display:none}
 html.m .sc-heart{left:3%;top:78%;width:24px}
