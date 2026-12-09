@@ -408,7 +408,7 @@ fit();addEventListener('resize',fit);})();
 <article class="pj rv">
 <span class="pj-num" aria-hidden="true">#5</span>
 <div class="pj-info">
-<p class="k">Short film · 2024</p><h3 class="pj-title pj-long">PHỤNG ĐỀ LĨNH TÂM</h3><p class="pj-pos"><span>My role</span><b>Communication Lead</b></p><p class="pj-meta">Team OTF Creative Geners</p>
+<p class="k">Short film · 2024</p><h3 class="pj-title pj-long">PHUNG DE LINH TAM</h3><p class="pj-pos"><span>My role</span><b>Communication Lead</b></p><p class="pj-meta">Team OTF Creative Geners</p>
 <p class="pj-lead"><b>Best Sound award at Film Elemento: The Gala</b> Phụng Đề Lĩnh Tâm is a student short film, premiered on 19.07.2024, that speaks out against blind faith in superstition and the harm it can do. As Communication Lead, I developed the communication ideas, co-built the storyline and coordinated the production schedule.</p>
 <div class="pj-stats"><div><b>Best Sound</b><span>Film Elemento: The Gala</span></div><div><b>19.07.2024</b><span>Premiere</span></div></div>
 <div class="pj-role"><p class="pj-h">What I did</p><ol><li><span><b>Communication</b> · ideas and content direction for the fanpage</span></li><li><span><b>Story &amp; script</b> · co-built the storyline, helped write the script</span></li><li><span><b>Production</b> · kept the shoot on schedule</span></li></ol></div>
@@ -1141,13 +1141,15 @@ nav.nav .links{grid-column:2;justify-self:center}
 </style>
 <style id="lead-oneline">
 .pj-lead b{white-space:nowrap;width:max-content;max-width:none}
+.pj-title.pj-long{white-space:nowrap}
 </style>
 <script id="lead-fit">
 (()=>{const fit=()=>{const bs=[...document.querySelectorAll('.pj-lead b')];if(!bs.length)return;
 bs.forEach(b=>b.style.fontSize='');let k=1;
 bs.forEach(b=>{const w=b.closest('.pj-info')?.clientWidth||0;const n=b.scrollWidth;if(w&&n>w)k=Math.min(k,(w-4)/n)});
 if(k<1)bs.forEach(b=>{b.style.fontSize=(parseFloat(getComputedStyle(b).fontSize)*k).toFixed(2)+'px'})};
-(document.fonts?.ready||Promise.resolve()).then(fit);addEventListener('load',fit);addEventListener('resize',fit)})();
+const fitT=()=>document.querySelectorAll('.pj-title.pj-long').forEach(t=>{t.style.fontSize='';const w=t.closest('.pj-info')?.clientWidth||0;if(w&&t.scrollWidth>w)t.style.fontSize=(parseFloat(getComputedStyle(t).fontSize)*(w-4)/t.scrollWidth).toFixed(2)+'px'});
+(document.fonts?.ready||Promise.resolve()).then(()=>{fit();fitT()});addEventListener('load',()=>{fit();fitT()});addEventListener('resize',()=>{fit();fitT()})})();
 </script>
 </body>
 </html>
