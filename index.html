@@ -1408,6 +1408,12 @@ html.m .ab-badge{width:88px!important;height:88px!important}
 #about .ab-left .tix{padding:14px 18px!important}
 #about .ab-left .tix b{font-size:18px!important;overflow-wrap:anywhere}
 html.m #about .ab-left .facts.ab-tix{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+html:not(.m) #about.panel{display:flex;flex-direction:column;justify-content:center;padding-top:76px!important;padding-bottom:46px!important}
+html:not(.m) #about .about{row-gap:0!important;grid-template-rows:auto!important}
+html:not(.m) #about.panel>.wrap{width:100%}
+html:not(.m) #about .about{align-items:stretch!important}
+html:not(.m) #about .ab-left{align-self:stretch;justify-content:space-between;padding-top:6px}
+html:not(.m) #about .wrap>.rv{align-self:center}
 html.m #about .ab-left{display:contents}
 html.m #about .ab-left .facts.ab-tix{order:5;max-width:none}
 </style>
