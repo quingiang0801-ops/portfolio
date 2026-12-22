@@ -1181,8 +1181,9 @@ bs.forEach(b=>b.style.fontSize='');let k=1;
 bs.forEach(b=>{const w=b.closest('.pj-info')?.clientWidth||0;const n=b.scrollWidth;if(w&&n>w)k=Math.min(k,(w-4)/n)});
 if(k<1)bs.forEach(b=>{b.style.fontSize=(parseFloat(getComputedStyle(b).fontSize)*k).toFixed(2)+'px'})};
 const fitP=()=>document.querySelectorAll('.pj-pos').forEach(p=>{const b=p.querySelector('b'),sp=p.querySelector('span');if(!b)return;b.style.fontSize='';if(document.documentElement.classList.contains('m'))return;const w=p.closest('.pj-info')?.clientWidth||0;if(!w)return;const cs=getComputedStyle(b),pad=parseFloat(cs.paddingLeft)+parseFloat(cs.paddingRight),r=document.createRange();r.selectNodeContents(b);const tw=r.getBoundingClientRect().width;const avail=w-(sp?sp.getBoundingClientRect().width:0)-pad-14;if(tw>avail)b.style.fontSize=(parseFloat(cs.fontSize)*avail/tw).toFixed(2)+'px'});
+const fitQ=()=>document.querySelectorAll('#about .pull').forEach(q=>{q.style.removeProperty('font-size');q.style.removeProperty('white-space');const cs=getComputedStyle(q),f=parseFloat(cs.fontSize),pad=parseFloat(cs.paddingLeft)+parseFloat(cs.paddingRight)+parseFloat(cs.borderLeftWidth);const tw=q.scrollWidth-pad,avail=q.parentElement.clientWidth-pad-4;if(tw<=avail)return;const nf=f*avail/tw;if(nf<15){q.style.setProperty('white-space','normal','important');q.style.setProperty('text-wrap','balance');return}q.style.setProperty('font-size',nf.toFixed(2)+'px','important')});
 const fitT=()=>document.querySelectorAll('.pj-title.pj-long').forEach(t=>{t.style.fontSize='';const w=t.closest('.pj-info')?.clientWidth||0;if(w&&t.scrollWidth>w)t.style.fontSize=(parseFloat(getComputedStyle(t).fontSize)*(w-4)/t.scrollWidth).toFixed(2)+'px'});
-(document.fonts?.ready||Promise.resolve()).then(()=>{fit();fitT();fitP()});addEventListener('load',()=>{fit();fitT();fitP()});addEventListener('resize',()=>{fit();fitT();fitP()})})();
+(document.fonts?.ready||Promise.resolve()).then(()=>{fit();fitT();fitP();fitQ()});addEventListener('load',()=>{fit();fitT();fitP();fitQ()});addEventListener('resize',()=>{fit();fitT();fitP();fitQ()})})();
 </script>
 <style id="ft-social">
 .ft-social{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:16px}
@@ -1387,6 +1388,7 @@ html.m nav.nav .cv-btn{padding:7px 11px;font-size:11px}
 #about .ab-note-k{display:block;font:700 10.5px/1 Poppins,Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#D46F82;margin-bottom:8px}
 #about .ab-note blockquote{margin:0;font-family:"Playfair Display",Georgia,serif;font-style:italic;font-weight:600;font-size:clamp(17px,calc(1.35 * var(--vw,1vw)),20px);line-height:1.4;color:#660005}
 #about .facts.ab-tix{margin-top:20px}
+#about .pull{white-space:nowrap;width:max-content;max-width:100%}
 html.m #about .ab-copy{font-size:15px}
 html.m #about .ab-note{margin-left:0;padding:16px 16px 14px 44px;rotate:0deg}
 html.m #about .ab-note::before{font-size:52px;left:10px}
