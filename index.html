@@ -1573,9 +1573,6 @@ html:not(.m) #projects .pj.zx{display:grid!important;grid-template-columns:minma
 /* process strip */
 #projects .zx-steps .pj-role{margin:0!important}
 #projects .zx-steps .pj-h{margin-bottom:18px!important}
-html:not(.m) #projects .zx-steps ol{position:relative;display:grid!important;grid-template-columns:repeat(7,minmax(0,1fr))!important;gap:0 14px!important}
-html:not(.m) #projects .zx-steps ol::before{content:"";position:absolute;left:3%;right:3%;top:23px;border-top:2px dashed #D46F82}
-html:not(.m) #projects .zx-steps li{position:relative;flex-direction:column;align-items:flex-start;gap:12px!important;font-size:14px!important;line-height:1.45}
 #projects .zx-steps li::before{display:grid;place-items:center;width:46px;height:46px;min-width:46px!important;border-radius:50%;background:#660005;color:#FAF4D4!important;font-size:17px!important;box-shadow:0 0 0 5px #F9DDE2;position:relative;z-index:1}
 #projects .zx-steps li:nth-child(odd)::before{background:#660005}
 #projects .zx-steps li:nth-child(even)::before{background:#D46F82}
@@ -1596,9 +1593,6 @@ html.m #projects .zx-stage .pj-grid .smp:first-child{width:96%!important;margin-
 html.m #projects .zx-stage .pj-grid .smp:nth-child(2){width:27%!important;left:-1%}
 html.m #projects .zx-stage .pj-grid .smp:nth-child(3){width:36%!important;top:-12%;right:-2%}
 html.m #projects .zx-stage .pj-grid .smp:nth-child(4){width:42%!important;right:0}
-html.m #projects .zx-steps ol{display:grid!important;grid-template-columns:1fr!important;gap:12px!important}
-html.m #projects .zx-steps li{align-items:center;gap:14px!important}
-html.m #projects .zx-steps li::before{width:38px;height:38px;min-width:38px!important;font-size:15px!important}
 </style>
 <style id="ctf-v2">
 /* CaThiFood case-study spread */
@@ -1645,9 +1639,6 @@ html:not(.m) #cathifood .chap{width:calc(10/21*100% - 26px)!important}
 /* steps */
 #cathifood .ctf-steps .pj-role{margin:0!important}
 #cathifood .ctf-steps .pj-h{margin-bottom:18px!important}
-html:not(.m) #cathifood .ctf-steps ol{position:relative;display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:0 16px!important}
-html:not(.m) #cathifood .ctf-steps ol::before{content:"";position:absolute;left:3%;right:3%;top:23px;border-top:2px dashed #D46F82}
-html:not(.m) #cathifood .ctf-steps li{position:relative;flex-direction:column;align-items:flex-start;gap:12px!important;font-size:14px!important;line-height:1.45}
 #cathifood .ctf-steps li::before{display:grid;place-items:center;width:46px;height:46px;min-width:46px!important;border-radius:50%;background:#660005;color:#FAF4D4!important;font-size:17px!important;box-shadow:0 0 0 5px #F4CDD4;position:relative;z-index:1}
 #cathifood .ctf-steps li:nth-child(even)::before{background:#D46F82}
 #cathifood .ctf-steps .pj-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px!important}
@@ -1662,27 +1653,27 @@ html.m #cathifood .pj-num{font-size:90px!important;top:-20px!important}
 html.m #cathifood .ctf-stage .pj-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}
 html.m #cathifood .ctf-big b{font-size:38px;white-space:normal}
 html.m #cathifood .ctf-stats{grid-template-columns:1fr 1fr!important}
-html.m #cathifood .ctf-steps ol{display:grid!important;grid-template-columns:1fr!important;gap:12px!important}
-html.m #cathifood .ctf-steps li{align-items:center;gap:14px!important}
-html.m #cathifood .ctf-steps li::before{width:38px;height:38px;min-width:38px!important;font-size:15px!important}
 </style>
 <style id="steps-v2">
-/* What I did → what came of it */
-#projects .zx-steps li,#cathifood .ctf-steps li{display:flex!important;flex-direction:column;align-items:flex-start!important}
-#projects .zx-steps .st-k,#cathifood .ctf-steps .st-k{display:block;font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#D46F82;margin-top:2px}
-#projects .zx-steps .st-do,#cathifood .ctf-steps .st-do{display:block;font-weight:600;font-size:14.5px;line-height:1.4;color:#3A0A0D}
-#projects .zx-steps .st-get,#cathifood .ctf-steps .st-get{position:relative;display:block;margin-top:6px;padding:10px 12px 10px 30px;background:#660005;color:#FAF4D4;border-radius:10px;font-size:13px;line-height:1.4;box-shadow:3px 3px 0 #F4B8C1;width:100%;box-sizing:border-box}
-#projects .zx-steps .st-get::before,#cathifood .ctf-steps .st-get::before{content:"→";position:absolute;left:11px;top:9px;color:#F4B8C1;font-weight:700}
-#projects .zx-steps li:nth-child(even) .st-get,#cathifood .ctf-steps li:nth-child(even) .st-get{background:#FFF9EE;color:#660005;border:1.5px solid #660005;box-shadow:3px 3px 0 #660005}
-#projects .zx-steps li:nth-child(even) .st-get::before,#cathifood .ctf-steps li:nth-child(even) .st-get::before{color:#D46F82}
-html:not(.m) #projects .zx-steps li,html:not(.m) #cathifood .ctf-steps li{gap:6px!important}
-html:not(.m) #projects .zx-steps li::before,html:not(.m) #cathifood .ctf-steps li::before{margin-bottom:8px}
-html:not(.m) #projects .zx-steps ol,html:not(.m) #cathifood .ctf-steps ol{align-items:stretch}
-html:not(.m) #projects .zx-steps .st-get,html:not(.m) #cathifood .ctf-steps .st-get{margin-top:auto}
-html:not(.m) #projects .zx-steps .st-do,html:not(.m) #cathifood .ctf-steps .st-do{margin-bottom:8px}
-html.m #projects .zx-steps li,html.m #cathifood .ctf-steps li{display:grid!important;grid-template-columns:38px 1fr;column-gap:14px;row-gap:4px}
-html.m #projects .zx-steps li::before,html.m #cathifood .ctf-steps li::before{grid-row:1 / span 3}
-html.m #projects .zx-steps li>span,html.m #cathifood .ctf-steps li>span{grid-column:2}
+/* What I did → what came of it: one row per step, action left, outcome right */
+#projects .zx-steps ol,#cathifood .ctf-steps ol{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px 22px!important}
+#projects .zx-steps ol::before,#cathifood .ctf-steps ol::before{display:none!important}
+#projects .zx-steps li,#cathifood .ctf-steps li{display:grid!important;grid-template-columns:46px minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto;column-gap:16px!important;row-gap:2px!important;align-items:center!important;padding:14px 18px 14px 14px;background:#FFF9EE;border:1.5px solid #660005;border-radius:14px;box-shadow:4px 4px 0 #F4B8C1;font-size:14px!important}
+#projects .zx-steps li::before,#cathifood .ctf-steps li::before{grid-column:1;grid-row:1 / span 2;margin:0!important;align-self:center}
+#projects .zx-steps .st-k,#cathifood .ctf-steps .st-k{grid-column:2;grid-row:1;align-self:end;font-size:10.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#D46F82}
+#projects .zx-steps .st-do,#cathifood .ctf-steps .st-do{grid-column:2;grid-row:2;align-self:start;font-weight:600;font-size:14px;line-height:1.4;color:#3A0A0D}
+#projects .zx-steps .st-get,#cathifood .ctf-steps .st-get{grid-column:3;grid-row:1 / span 2;position:relative;align-self:stretch;display:flex;align-items:center;padding:2px 0 2px 34px;border-left:1.5px dashed #D46F82;font-family:"Playfair Display",Georgia,serif;font-style:italic;font-size:15px;line-height:1.35;color:#660005}
+#projects .zx-steps .st-get::before,#cathifood .ctf-steps .st-get::before{content:"→";position:absolute;left:10px;top:50%;translate:0 -50%;font-style:normal;font-weight:700;color:#D46F82}
+#projects .zx-steps li:last-child:nth-child(odd),#cathifood .ctf-steps li:last-child:nth-child(odd){grid-column:1 / -1;max-width:calc(50% - 11px)}
+html.m #projects .zx-steps ol,html.m #cathifood .ctf-steps ol{grid-template-columns:1fr!important}
+html.m #projects .zx-steps li,html.m #cathifood .ctf-steps li{grid-template-columns:38px minmax(0,1fr);grid-template-rows:auto auto auto;padding:12px 14px}
+html.m #projects .zx-steps li::before,html.m #cathifood .ctf-steps li::before{grid-row:1 / span 3;align-self:start;width:38px;height:38px;min-width:38px!important;font-size:15px!important}
+html.m #projects .zx-steps .st-get,html.m #cathifood .ctf-steps .st-get{grid-column:2;grid-row:3;border-left:0;border-top:1.5px dashed #D46F82;padding:8px 0 0 22px;margin-top:6px}
+html.m #projects .zx-steps .st-get::before,html.m #cathifood .ctf-steps .st-get::before{left:0;top:8px;translate:none}
+html.m #projects .zx-steps li:last-child:nth-child(odd),html.m #cathifood .ctf-steps li:last-child:nth-child(odd){max-width:none}
+/* chips wrap inside the story card */
+#projects .zx-story .pj-chips{flex-wrap:wrap!important;gap:6px!important}
+#projects .zx-story .pj-chips span{flex:none}
 </style>
 </body>
 </html>
