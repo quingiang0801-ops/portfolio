@@ -1176,8 +1176,9 @@ if(k<1)bs.forEach(b=>{b.style.fontSize=(parseFloat(getComputedStyle(b).fontSize)
 const fitP=()=>document.querySelectorAll('.pj-pos').forEach(p=>{const b=p.querySelector('b'),sp=p.querySelector('span');if(!b)return;b.style.fontSize='';if(document.documentElement.classList.contains('m'))return;const w=p.closest('.pj-info')?.clientWidth||0;if(!w)return;const cs=getComputedStyle(b),pad=parseFloat(cs.paddingLeft)+parseFloat(cs.paddingRight),r=document.createRange();r.selectNodeContents(b);const tw=r.getBoundingClientRect().width;const avail=w-(sp?sp.getBoundingClientRect().width:0)-pad-14;if(tw>avail)b.style.fontSize=(parseFloat(cs.fontSize)*avail/tw).toFixed(2)+'px'});
 const fitQ=()=>document.querySelectorAll('#about .pull').forEach(q=>{q.style.removeProperty('font-size');q.style.removeProperty('white-space');const cs=getComputedStyle(q),f=parseFloat(cs.fontSize),pad=parseFloat(cs.paddingLeft)+parseFloat(cs.paddingRight)+parseFloat(cs.borderLeftWidth);const tw=q.scrollWidth-pad,avail=q.parentElement.clientWidth-pad-4;if(tw<=avail)return;const nf=f*avail/tw;if(nf<15){q.style.setProperty('white-space','normal','important');q.style.setProperty('text-wrap','balance');return}q.style.setProperty('font-size',nf.toFixed(2)+'px','important')});
 const fitT=()=>document.querySelectorAll('.pj-title.pj-long').forEach(t=>{t.style.fontSize='';const w=t.closest('.pj-info')?.clientWidth||0;if(w&&t.scrollWidth>w)t.style.fontSize=(parseFloat(getComputedStyle(t).fontSize)*(w-4)/t.scrollWidth).toFixed(2)+'px'});
+const fitX=()=>document.querySelectorAll('#about .ab-left .tix b').forEach(b=>{b.style.removeProperty('font-size');for(let i=0;i<10;i++){if(b.scrollWidth<=b.clientWidth)break;const f=parseFloat(getComputedStyle(b).fontSize),nf=Math.max(13,f*Math.min(.98,b.clientWidth/b.scrollWidth));b.style.setProperty('font-size',nf.toFixed(2)+'px','important');if(nf<=13){b.style.whiteSpace='normal';break}}});
 const fitH=()=>document.querySelectorAll('#about .hi').forEach(h=>{const ps=h.querySelectorAll('.play,.script');ps.forEach(e=>e.style.removeProperty('font-size'));h.style.removeProperty('flex-wrap');if(document.documentElement.classList.contains('m'))return;h.style.setProperty('flex-wrap','nowrap','important');h.style.whiteSpace='nowrap';const avail=h.parentElement.clientWidth;for(let i=0;i<12;i++){const tw=h.scrollWidth;if(tw<=avail)break;const r=Math.min(.99,avail/tw);ps.forEach(e=>e.style.setProperty('font-size',(parseFloat(getComputedStyle(e).fontSize)*r).toFixed(2)+'px','important'))}});
-(document.fonts?.ready||Promise.resolve()).then(()=>{fit();fitT();fitP();fitQ();fitH()});addEventListener('load',()=>{fit();fitT();fitP();fitQ();fitH()});addEventListener('resize',()=>{fit();fitT();fitP();fitQ();fitH()})})();
+(document.fonts?.ready||Promise.resolve()).then(()=>{fit();fitT();fitP();fitQ();fitH();fitX()});addEventListener('load',()=>{fit();fitT();fitP();fitQ();fitH();fitX()});addEventListener('resize',()=>{fit();fitT();fitP();fitQ();fitH();fitX()})})();
 </script>
 <style id="ft-social">
 .ft-social{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:16px}
@@ -1404,7 +1405,11 @@ html.m #about .pol-wrap{max-width:86%!important;margin:34px auto 0!important}
 #about .ab-left .tix{display:flex!important;flex-direction:column;justify-content:center;gap:6px}
 #about .ab-left .tix .k{margin:0!important}
 #about .ab-left .tix b{margin:0!important}
-html.m #about .ab-left .facts.ab-tix{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+#about .ab-left .tix b{white-space:nowrap}
+#about .ab-left .facts.ab-tix{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)!important}
+html.m #about .ab-left .facts.ab-tix{grid-template-columns:1fr!important;gap:14px!important;max-width:340px;margin-left:auto;margin-right:auto}
+html.m #about .ab-left .tix b{white-space:nowrap!important;overflow-wrap:normal!important}
+html.m #about .ab-left .tix .k{white-space:nowrap}
 html:not(.m) #about.panel{display:flex;flex-direction:column;justify-content:center;padding-top:76px!important;padding-bottom:46px!important}
 html:not(.m) #about .about{row-gap:0!important;grid-template-rows:auto!important}
 html:not(.m) #about.panel>.wrap{width:100%}
