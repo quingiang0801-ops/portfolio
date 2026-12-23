@@ -1632,7 +1632,7 @@ html:not(.m) #projects .pj.zx4{display:grid!important;grid-template-columns:minm
 #projects .zx-intro .pj-link:first-child{background:#660005;color:#FAF4D4!important}
 #projects .zx-intro .pj-link:hover{background:#660005;color:#FAF4D4!important}
 /* showcase: cream panel */
-#projects .zx-show{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:auto auto auto;gap:22px 20px;padding:28px;border-radius:20px;background:#FFF9EE;border:1px solid rgb(102 0 5/.12);box-shadow:0 24px 50px rgb(102 0 5/.08)}
+#projects .zx-show{position:relative;display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,.55fr) minmax(0,.55fr);grid-template-rows:auto auto auto;gap:14px 14px;padding:20px;align-items:start;border-radius:20px;background:#FFF9EE;border:1px solid rgb(102 0 5/.12);box-shadow:0 24px 50px rgb(102 0 5/.08)}
 #projects .zx-show .pj-media,#projects .zx-show .smp-wrap,#projects .zx-show .pj-grid{display:contents!important}
 #projects .zx-show .pj-media::before,#projects .zx-show .pj-media::after{display:none!important}
 #projects .zx-show .pj-hint{display:none!important}
@@ -1642,49 +1642,54 @@ html:not(.m) #projects .pj.zx4{display:grid!important;grid-template-columns:minm
 #projects .zx-show .smp-b:hover{transform:translateY(-3px);box-shadow:0 14px 28px rgb(102 0 5/.12)!important}
 #projects .zx-show .smp-b img{position:static!important;display:block;width:100%!important;height:auto!important;object-fit:cover!important}
 #projects .zx-show .smp-b[data-more]::after,#projects .zx-show .smp-b[data-more]::before{display:none!important;content:none!important}
-#projects .zx-show .smp:nth-child(1){grid-column:1 / -1;grid-row:1}
+#projects .zx-show .smp:nth-child(1){grid-column:1;grid-row:1 / span 2;align-self:center}
 #projects .zx-show .smp:nth-child(1) .smp-b{padding-top:24px!important;background:radial-gradient(circle at 16px 12px,#E9A3A9 4px,transparent 4.5px),radial-gradient(circle at 30px 12px,#F1CF9A 4px,transparent 4.5px),radial-gradient(circle at 44px 12px,#B9D9C1 4px,transparent 4.5px),#F6EEE6!important}
 #projects .zx-show .smp:nth-child(1) .smp-b img{aspect-ratio:2.04;border-top:1px solid rgb(102 0 5/.08)}
-#projects .zx-show .smp:nth-child(2){grid-column:1;grid-row:2}
-#projects .zx-show .smp:nth-child(3){grid-column:2;grid-row:2}
-#projects .zx-show .smp:nth-child(4){grid-column:3;grid-row:2}
-#projects .zx-show .smp:nth-child(2) .smp-b img,#projects .zx-show .smp:nth-child(3) .smp-b img,#projects .zx-show .smp:nth-child(4) .smp-b img{aspect-ratio:4/3}
+#projects .zx-show .smp:nth-child(2){grid-column:2;grid-row:1}
+#projects .zx-show .smp:nth-child(3){grid-column:3;grid-row:1}
+#projects .zx-show .smp:nth-child(4){grid-column:2 / span 2;grid-row:2}
+#projects .zx-show .smp:nth-child(2) .smp-b img,#projects .zx-show .smp:nth-child(3) .smp-b img{aspect-ratio:1.25}
+#projects .zx-show .smp:nth-child(4) .smp-b img{aspect-ratio:2.6}
 #projects .zx-show .smp:nth-child(2) .smp-b img{object-fit:contain!important;background:#fff}
-#projects .zx-show figcaption{display:block!important;margin:8px 0 0!important;max-width:none!important;font-size:0!important}
-#projects .zx-show figcaption b{font-size:10.5px!important;letter-spacing:.16em;color:#660005!important}
+#projects .zx-show figcaption{position:absolute;left:8px;bottom:8px;z-index:2;display:block!important;margin:0!important;padding:4px 8px;border-radius:999px;background:rgb(255 249 238/.94);box-shadow:0 2px 6px rgb(102 0 5/.15);pointer-events:none;max-width:none!important;font-size:0!important}
+#projects .zx-show figcaption b{font-size:9.5px!important;letter-spacing:.16em;color:#660005!important}
 #projects .zx-show .smp:nth-child(1) figcaption{display:none!important}
-#projects .zx-show .smp .play svg{width:46px!important;height:46px!important;padding:13px!important}
-#projects .zx-all{grid-column:1 / -1;grid-row:3;justify-self:end;display:inline-flex;align-items:center;gap:10px;padding:0;border:0;background:none;color:#660005;cursor:pointer;font:inherit;font-family:"Playfair Display",Georgia,serif;font-style:italic;font-size:17px;border-bottom:1.5px solid #660005}
+#projects .zx-show .smp .play svg{width:38px!important;height:38px!important;padding:11px!important}
+#projects .zx-all{grid-column:1;grid-row:3;justify-self:end;font-size:15px!important;display:inline-flex;align-items:center;gap:10px;padding:0;border:0;background:none;color:#660005;cursor:pointer;font:inherit;font-family:"Playfair Display",Georgia,serif;font-style:italic;font-size:17px;border-bottom:1.5px solid #660005}
 #projects .zx-all i{font-style:normal}
 #projects .zx-all:hover{color:#D46F82;border-color:#D46F82}
 /* contribution pillars */
 #projects .zx-journey .pj-h{margin:0 0 6px!important}
 #projects .zx4-pillars{counter-reset:r;border-top:2px solid #660005}
-#projects .zx4-p{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:40px;padding:26px 0;border-bottom:1px solid rgb(102 0 5/.2)}
+#projects .zx4-pillars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0}
+#projects .zx4-p{display:block;padding:22px 26px 6px 0}
+#projects .zx4-p+.zx4-p{padding-left:26px;border-left:1px solid rgb(102 0 5/.18)}
 #projects .zx4-pn{display:block;font-family:"Playfair Display",Georgia,serif;font-style:italic;font-size:15px;color:#D46F82;margin-bottom:6px}
-#projects .zx4-pt{margin:0 0 10px;font-family:"Playfair Display",Georgia,serif;font-size:clamp(22px,calc(2 * var(--vw,1vw)),28px);line-height:1.15;color:#660005}
-#projects .zx4-pc{margin:0;font-size:15px;line-height:1.65;color:#3A0A0D}
-#projects .zx4-ps{list-style:none;margin:0;padding:0;counter-reset:none!important;display:grid;gap:14px;align-content:start}
-#projects .zx4-ps li{counter-increment:r;display:grid!important;grid-template-columns:34px minmax(0,1fr) minmax(0,1fr);column-gap:16px;align-items:baseline;padding:0 0 14px;border-bottom:1px dashed rgb(212 111 130/.6);font-size:14px}
+#projects .zx4-pt{margin:0 0 8px;font-family:"Playfair Display",Georgia,serif;font-size:clamp(19px,calc(1.6 * var(--vw,1vw)),22px);line-height:1.15;color:#660005}
+#projects .zx4-pc{margin:0 0 16px;font-size:13.5px;line-height:1.6;color:#5A2A30}
+#projects .zx4-ps{list-style:none;margin:0;padding:0;counter-reset:none!important;display:grid;gap:10px;align-content:start}
+#projects .zx4-ps li{counter-increment:r;display:grid!important;grid-template-columns:24px minmax(0,1fr);column-gap:8px;row-gap:1px;align-items:baseline;padding:0 0 10px;border-bottom:1px dashed rgb(212 111 130/.5);font-size:13.5px}
 #projects .zx4-ps li:last-child{border-bottom:0;padding-bottom:0}
-#projects .zx4-ps li::before{content:counter(r,decimal-leading-zero);font-family:"Playfair Display",Georgia,serif;font-style:italic;font-size:15px;color:#D46F82;background:none!important;width:auto;height:auto;box-shadow:none!important;display:block}
+#projects .zx4-ps li::before{grid-row:1 / span 2;content:counter(r,decimal-leading-zero);font-family:"Playfair Display",Georgia,serif;font-style:italic;font-size:13px;color:#D46F82;background:none!important;width:auto;height:auto;box-shadow:none!important;display:block}
 #projects .zx4-ps .st-k{display:none}
 #projects .zx4-ps .st-do{font-weight:600;line-height:1.45;color:#3A0A0D}
-#projects .zx4-ps .st-get{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-size:14.5px;line-height:1.45;color:#8A2A3C}
+#projects .zx4-ps .st-get{grid-column:2;font-size:13px!important;font-family:"Playfair Display",Georgia,serif;font-style:italic;font-size:14.5px;line-height:1.45;color:#8A2A3C}
 #projects .zx4-ps .st-get::before{content:"→ ";font-style:normal;color:#D46F82}
 /* phones */
 html.m #projects .pj.zx4{display:flex!important;flex-direction:column;gap:28px!important}
 html.m #projects .zx-head{order:0!important}html.m #projects .zx-intro{order:1!important}html.m #projects .zx-show{order:2!important}html.m #projects .zx-journey{order:3!important}
 html.m #projects .zx-head .pj-title{font-size:48px!important;white-space:normal}
 html.m #projects .zx-script{white-space:normal}
-html.m #projects .zx-show{grid-template-columns:1fr 1fr;padding:16px;gap:14px}
+html.m #projects .zx-show{grid-template-columns:1fr 1fr;padding:14px;gap:12px}
+html.m #projects .zx-show .smp:nth-child(4) .smp-b img{aspect-ratio:1.9}
 html.m #projects .zx-show .smp:nth-child(1){grid-column:1 / -1;grid-row:1}
 html.m #projects .zx-show .smp:nth-child(2){grid-column:1;grid-row:2}
 html.m #projects .zx-show .smp:nth-child(3){grid-column:2;grid-row:2}
 html.m #projects .zx-show .smp:nth-child(4){grid-column:1 / -1;grid-row:3}
 html.m #projects .zx-all{grid-column:1 / -1;grid-row:4}
-html.m #projects .zx4-p{grid-template-columns:1fr;gap:18px}
-html.m #projects .zx4-ps li{grid-template-columns:30px minmax(0,1fr);row-gap:4px}
+html.m #projects .zx4-pillars{grid-template-columns:1fr}
+html.m #projects .zx4-p,html.m #projects .zx4-p+.zx4-p{padding:18px 0 6px;border-left:0;border-bottom:1px solid rgb(102 0 5/.18)}
+
 html.m #projects .zx4-ps .st-get{grid-column:2}
 </style>
 <script id="zalodi-v4-js">
