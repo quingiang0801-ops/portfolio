@@ -1715,7 +1715,9 @@ html:not(.m) #projects .zx-intro .pj-chips span+span::before{margin:0 7px!import
 #projects .zx-steps .st-k,#cathifood .ctf-steps .st-k{font-size:9.5px!important}
 #projects .zx-steps .st-do,#cathifood .ctf-steps .st-do{font-size:13px!important;line-height:1.35!important}
 #projects .zx-steps .st-get,#cathifood .ctf-steps .st-get{font-size:13px!important;line-height:1.4!important;padding-left:26px!important}
-#projects .zx-steps .st-get::before,#cathifood .ctf-steps .st-get::before{left:9px!important}
+#projects .zx-steps .st-get::before,#cathifood .ctf-steps .st-get::before{content:none!important;display:none!important}
+#projects .zx-steps .st-get,#cathifood .ctf-steps .st-get{padding-left:16px!important}
+html.m #projects .zx-steps .st-get,html.m #cathifood .ctf-steps .st-get{padding-left:0!important}
 html.m #projects .zx-steps li,html.m #cathifood .ctf-steps li{grid-template-columns:32px minmax(0,1fr)!important}
 html.m #projects .zx-steps li::before,html.m #cathifood .ctf-steps li::before{width:32px!important;height:32px!important;min-width:32px!important;font-size:13px!important}
 </style>
