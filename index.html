@@ -2258,5 +2258,26 @@ html:not(.m) #dirtycoins .chap{margin-left:0!important}
 #dirtycoins .pj-num{left:auto!important;right:-40px!important;top:-74px!important}
 #dirtycoins .ctf-stage .pj-media{rotate:1deg!important}
 </style>
+<style id="ctf-fill">
+/* frame stretches to the full height of the text column, whatever the font or language */
+html:not(.m) #cathifood .ctf-stage{align-self:stretch!important;display:flex!important;flex-direction:column!important;padding-top:10px!important}
+html:not(.m) #cathifood .ctf-stage .pj-media{flex:1 1 auto!important;display:flex!important;flex-direction:column!important}
+html:not(.m) #cathifood .ctf-stage .smp-wrap{flex:1 1 auto!important;display:flex!important;flex-direction:column!important}
+html:not(.m) #cathifood .ctf-stage .pj-grid{flex:1 1 auto!important;grid-template-rows:1fr auto!important}
+html:not(.m) #cathifood .ctf-stage .pj-grid .smp:first-child{display:flex!important;flex-direction:column!important}
+html:not(.m) #cathifood .ctf-stage .pj-grid .smp:first-child .smp-b{aspect-ratio:auto!important;flex:1 1 auto!important;min-height:300px}
+html:not(.m) #cathifood .ctf-stage .pj-media,html:not(.m) #cathifood .ctf-stage .smp-wrap,html:not(.m) #cathifood .ctf-stage .pj-grid,html:not(.m) #cathifood .ctf-stage .pj-grid .smp:first-child{min-height:0!important}
+html:not(.m) #cathifood .ctf-stage .pj-media{margin-bottom:40px!important}
+</style>
+<style id="ctf-like-htv">
+/* CTF gallery like HTV: landscape hero + 3 thumbnails, "+9" on the last */
+#cathifood .ctf-stage .pj-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+html.m #cathifood .ctf-stage .pj-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+#cathifood .ctf-stage .pj-grid .smp:nth-child(n+5){display:none!important}
+#cathifood .ctf-stage .pj-grid .smp:not(:first-child) .smp-b{aspect-ratio:1.25!important}
+#cathifood .ctf-stage .pj-grid .smp:first-child .smp-b img{object-position:50% 40%!important}
+html.m #cathifood .ctf-stage .pj-grid .smp:first-child .smp-b{aspect-ratio:1.25!important}
+#cathifood .ctf-stage .pj-grid .smp:nth-child(4) .smp-b[data-more]::after{content:attr(data-more)!important;display:grid!important;position:absolute;inset:0;place-items:center;background:rgb(58 10 13/.62);color:#FAF4D4;font-family:"Playfair Display",Georgia,serif;font-size:28px;font-weight:600;z-index:2}
+</style>
 </body>
 </html>
