@@ -2322,5 +2322,24 @@ html:not(.m) #dirtycoins .ctf-stage .pj-media,html:not(.m) #dirtycoins .ctf-stag
 html:not(.m) #dirtycoins .ctf-stage .pj-media{margin-bottom:4px!important}
 html:not(.m) #dirtycoins .ctf-stage .pj-grid .smp:first-child .smp-b{min-height:200px!important}
 </style>
+<style id="ctf-steps-stacked">
+/* CTF step cards stacked like HTV / Eupromia / film */
+#cathifood .ctf-steps li,#cathifood .ctf-steps li:last-child:nth-child(odd){grid-template-columns:36px minmax(0,1fr)!important;grid-template-rows:auto auto auto!important;align-items:start!important;align-content:start!important;padding:13px 16px 13px 13px!important}
+#cathifood .ctf-steps li::before{grid-row:1 / span 3!important;align-self:start!important}
+#cathifood .ctf-steps .st-k{grid-column:2!important;grid-row:1!important;align-self:end}
+#cathifood .ctf-steps .st-do{grid-column:2!important;grid-row:2!important}
+#cathifood .ctf-steps .st-get{grid-column:2!important;grid-row:3!important;border-left:0!important;border-top:1.5px dashed #D46F82!important;padding:7px 0 0!important;margin-top:6px!important}
+html:not(.m) #cathifood .pj.ctf{row-gap:16px!important}
+html:not(.m) #cathifood .ctf-steps{margin-top:10px!important}
+#cathifood .ctf-steps .pj-h{margin-bottom:12px!important}
+</style>
+<style id="dc-steps-stacked">
+/* CTF step cards stacked like HTV / Eupromia / film */
+#dirtycoins .ctf-steps li,#dirtycoins .ctf-steps li:last-child:nth-child(odd){grid-template-columns:36px minmax(0,1fr)!important;grid-template-rows:auto auto auto!important;align-items:start!important;align-content:start!important;padding:13px 16px 13px 13px!important}
+#dirtycoins .ctf-steps li::before{grid-row:1 / span 3!important;align-self:start!important}
+#dirtycoins .ctf-steps .st-k{grid-column:2!important;grid-row:1!important;align-self:end}
+#dirtycoins .ctf-steps .st-do{grid-column:2!important;grid-row:2!important}
+#dirtycoins .ctf-steps .st-get{grid-column:2!important;grid-row:3!important;border-left:0!important;border-top:1.5px dashed #D46F82!important;padding:7px 0 0!important;margin-top:6px!important}
+</style>
 </body>
 </html>
