@@ -1969,5 +1969,16 @@ html.m #htv .ctf-stage .pj-grid .smp:first-child .smp-b{aspect-ratio:1.15!import
 html.m #htv .ctf-stage>.pj-num{top:-20px!important;right:0!important;left:auto!important;font-size:70px!important}
 html.m #htv .ctf-stage .pj-grid .smp:first-child::before{left:-10px;bottom:-10px}
 </style>
+<style id="htv-stage-fill">
+/* HTV: image column stretches to the full height of the text column */
+html:not(.m) #htv .ctf-stage{padding-top:64px!important;padding-bottom:0!important}
+html:not(.m) #htv .ctf-stage .pj-media{flex:1 1 auto!important;display:flex!important;flex-direction:column!important;min-height:0}
+html:not(.m) #htv .ctf-stage .smp-wrap{flex:1 1 auto!important;display:flex!important;flex-direction:column!important;min-height:0}
+html:not(.m) #htv .ctf-stage .pj-grid{flex:1 1 auto!important;grid-template-rows:1fr auto!important;align-content:stretch!important;min-height:0}
+html:not(.m) #htv .ctf-stage .pj-grid .smp:first-child{display:flex!important;flex-direction:column!important;min-height:0}
+html:not(.m) #htv .ctf-stage .pj-grid .smp:first-child .smp-b{aspect-ratio:auto!important;flex:1 1 auto!important;height:auto!important;min-height:340px}
+html:not(.m) #htv .ctf-stage .pj-grid .smp:first-child .smp-b img{width:100%!important;height:100%!important;object-fit:cover!important}
+html:not(.m) #htv .ctf-stage .pj-hint{margin-top:8px!important;margin-bottom:0!important}
+</style>
 </body>
 </html>
