@@ -2078,5 +2078,16 @@ html.m #eupromia .ctf-stage .pj-grid{grid-template-columns:repeat(3,minmax(0,1fr
 #eupromia .ctf-proof .pj-src{margin-top:12px!important}
 html.m #eupromia .eu-small div+div{padding-left:12px}
 </style>
+<style id="eu-fill">
+/* frame stretches to the full height of the text column, whatever the font or language */
+html:not(.m) #eupromia .ctf-stage{align-self:stretch!important;display:flex!important;flex-direction:column!important;padding-top:10px!important}
+html:not(.m) #eupromia .ctf-stage .pj-media{flex:1 1 auto!important;display:flex!important;flex-direction:column!important}
+html:not(.m) #eupromia .ctf-stage .smp-wrap{flex:1 1 auto!important;display:flex!important;flex-direction:column!important}
+html:not(.m) #eupromia .ctf-stage .pj-grid{flex:1 1 auto!important;grid-template-rows:1fr auto!important}
+html:not(.m) #eupromia .ctf-stage .pj-grid .smp:first-child{display:flex!important;flex-direction:column!important}
+html:not(.m) #eupromia .ctf-stage .pj-grid .smp:first-child .smp-b{aspect-ratio:auto!important;flex:1 1 auto!important;min-height:300px}
+html:not(.m) #eupromia .ctf-stage .pj-media,html:not(.m) #eupromia .ctf-stage .smp-wrap,html:not(.m) #eupromia .ctf-stage .pj-grid,html:not(.m) #eupromia .ctf-stage .pj-grid .smp:first-child{min-height:0!important}
+html:not(.m) #eupromia .ctf-stage .pj-media{margin-bottom:40px!important}
+</style>
 </body>
 </html>
