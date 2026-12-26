@@ -2484,14 +2484,7 @@ mark.kw.fx-mk.fx-on{background-size:100% 100%!important}
 .fx-num{display:inline-block}
 .fx-num.fx-pop{animation:fxPop .5s cubic-bezier(.3,1.6,.5,1)}
 @keyframes fxPop{0%{scale:1}40%{scale:1.12}100%{scale:1}}
-/* cursor companion */
-.fx-cur,.fx-dot{position:fixed;left:0;top:0;pointer-events:none;z-index:9998;border-radius:50%;opacity:0;transition:opacity .3s}
-.fx-dot{width:7px;height:7px;margin:-3.5px 0 0 -3.5px;background:#660005}
-.fx-cur{width:34px;height:34px;margin:-17px 0 0 -17px;border:1.5px solid #D46F82;transition:opacity .3s,width .25s,height .25s,margin .25s,background .25s}
-.fx-cur.big{width:60px;height:60px;margin:-30px 0 0 -30px;background:rgb(244 184 193/.25);border-color:#660005}
-body.fx-moving .fx-cur,body.fx-moving .fx-dot{opacity:1}
-html.m .fx-cur,html.m .fx-dot{display:none}
-@media (prefers-reduced-motion:reduce){.fx-h,.fx-st>li,.fx-g>figure,mark.kw.fx-mk{transition:none!important;clip-path:none!important;opacity:1!important;translate:none!important;filter:none!important;background-size:100% 100%!important}.fx-cur,.fx-dot{display:none}}
+@media (prefers-reduced-motion:reduce){.fx-h,.fx-st>li,.fx-g>figure,mark.kw.fx-mk{transition:none!important;clip-path:none!important;opacity:1!important;translate:none!important;filter:none!important;background-size:100% 100%!important}}
 </style>
 <script id="motion-fx-js">
 (()=>{
@@ -2517,15 +2510,6 @@ document.querySelectorAll('section b, section strong, section .num, section .big
    if(k<1)requestAnimationFrame(step);else{el.textContent=final;el.classList.add('fx-pop')}};
   requestAnimationFrame(step)};
  io.observe(el)});
-/* cursor companion */
-if(matchMedia('(pointer: fine)').matches){
- const cur=document.createElement('div');cur.className='fx-cur';const dot=document.createElement('div');dot.className='fx-dot';document.body.append(cur,dot);
- let x=-100,y=-100,cx=x,cy=y;
- addEventListener('pointermove',e=>{x=e.clientX;y=e.clientY;dot.style.transform=`translate(${x}px,${y}px)`;document.body.classList.add('fx-moving');
-  cur.classList.toggle('big',!!e.target.closest('a,button,.smp-b,[role=button],.lang button'))},{passive:true});
- document.addEventListener('pointerleave',()=>document.body.classList.remove('fx-moving'));
- const loop=()=>{cx+=(x-cx)*.18;cy+=(y-cy)*.18;cur.style.transform=`translate(${cx}px,${cy}px)`;requestAnimationFrame(loop)};loop();
-}
 })();
 </script>
 </body>
