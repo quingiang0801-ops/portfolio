@@ -2512,5 +2512,41 @@ document.querySelectorAll('section b, section strong, section .num, section .big
  io.observe(el)});
 })();
 </script>
+<style id="cover-fx">
+/* Cover accents: letter wave, shine on the plate, falling petals, twinkles by the photo */
+.cv-title .t1 .lt{display:inline-block;animation:ltWave 6.5s ease-in-out infinite;animation-delay:calc(1.6s + var(--i) * 85ms)}
+@keyframes ltWave{0%,10%,100%{translate:0 0;color:inherit}4%{translate:0 -.09em;color:#A3122B}}
+.cv .cv-box.cv-plate{padding:0!important;overflow:visible}
+.cv .cv-box.cv-plate b{position:relative;overflow:hidden;padding:16px 40px 15px;border-radius:2px}
+.cv .cv-box.cv-plate b::after{content:"";position:absolute;top:0;bottom:0;left:-40%;width:28%;background:linear-gradient(100deg,transparent,rgb(255 255 255/.75),transparent);transform:skewX(-20deg);animation:plShine 5s ease-in-out 2.6s infinite}
+@keyframes plShine{0%{left:-40%}28%,100%{left:120%}}
+html.m .cv .cv-box.cv-plate b{padding:8px 16px 7px}
+.cvp{position:absolute;top:-6%;z-index:3;filter:drop-shadow(0 3px 4px rgb(102 0 5/.18));pointer-events:none;border-radius:70% 0 70% 0;background:linear-gradient(135deg,#FFF6F8,#F7BFCC);box-shadow:inset -2px -2px 4px rgb(204 90 120/.25);opacity:.9;animation:cvpFall linear infinite}
+.cvp.c{background:linear-gradient(135deg,#FFFBEA,#FBE7A6)}
+@keyframes cvpFall{0%{transform:translate(0,0) rotate(0deg)}25%{transform:translate(28px,30cqh) rotate(90deg)}50%{transform:translate(-18px,60cqh) rotate(180deg)}75%{transform:translate(22px,90cqh) rotate(270deg)}100%{transform:translate(-10px,118cqh) rotate(360deg)}}
+.cvtw{position:absolute;z-index:6;width:30px;height:30px;pointer-events:none;scale:0;animation:cvTw 3.6s ease-in-out infinite}
+.cvtw svg{width:100%;height:100%;display:block}
+.cvtw path{fill:#FFF3C4;stroke:#660005;stroke-width:6}
+.cvtw.w1{left:calc(50% - 21cqh);top:30%;animation-delay:2s}
+.cvtw.w2{left:calc(50% + 15cqh);top:36%;width:22px;height:22px;animation-delay:2.9s}
+.cvtw.w3{left:calc(50% - 17cqh);top:62%;width:20px;height:20px;animation-delay:3.8s}
+.cvtw.w4{left:calc(50% + 18cqh);top:66%;animation-delay:4.6s}
+@keyframes cvTw{0%,100%{scale:0;rotate:0deg}18%{scale:1.15;rotate:45deg}30%{scale:1;rotate:60deg}45%{scale:0;rotate:90deg}}
+html.m .cvtw{width:16px;height:16px}
+@media (prefers-reduced-motion:reduce){.cv-title .t1 .lt,.cv .cv-box.cv-plate b::after,.cvp,.cvtw{animation:none!important}.cvp,.cvtw{display:none}}
+</style>
+<script id="cover-fx-js">
+(()=>{const h=document.querySelector('header.cv');if(!h)return;
+const t=h.querySelector('.cv-title .t1');
+if(t&&!t.querySelector('.lt')){const txt=t.textContent;t.textContent='';[...txt].forEach((c,i)=>{const sp=document.createElement('span');sp.className='lt';sp.style.setProperty('--i',i);sp.textContent=c;t.appendChild(sp)})}
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+const star='<svg viewBox="0 0 100 100"><path d="M50 4c4 0 7 22 13 28s29 9 29 14-21 11-25 18-4 30-17 30-11-24-17-30S4 54 4 46s23-8 29-14S46 4 50 4z"/></svg>';
+for(let i=1;i<=4;i++){const w=document.createElement('i');w.className='cvtw w'+i;w.setAttribute('aria-hidden','true');w.innerHTML=star;h.appendChild(w)}
+const n=document.documentElement.classList.contains('m')?8:16;
+for(let i=0;i<n;i++){const p=document.createElement('i');p.className='cvp'+(i%4===0?' c':'');p.setAttribute('aria-hidden','true');
+ const sz=14+Math.random()*14;p.style.width=sz+'px';p.style.height=sz*.8+'px';p.style.left=(Math.random()*100)+'%';
+ p.style.animationDuration=(9+Math.random()*9)+'s';p.style.animationDelay=(-Math.random()*18)+'s';h.appendChild(p)}
+})();
+</script>
 </body>
 </html>
