@@ -2747,5 +2747,93 @@ document.querySelectorAll('#education .hls .card').forEach((c,i)=>{const ic=c.qu
 html:not(.m) nav.nav .wrap{grid-template-rows:64px;row-gap:0!important;align-content:center;align-items:center!important}
 
 </style>
+<style id="nav-v2">
+/* ===== Header v2: floating capsule (desktop) + compact bar with menu sheet (phone) ===== */
+nav.nav{background:transparent!important;border-bottom:0!important;backdrop-filter:none!important;padding:10px 0 0;pointer-events:none}
+nav.nav .wrap{pointer-events:auto}
+html:not(.m) nav.nav .wrap{height:58px!important;grid-template-rows:58px!important;padding:0 10px 0 22px!important;border-radius:999px;background:rgb(255 249 238/.82);backdrop-filter:blur(14px) saturate(1.2);-webkit-backdrop-filter:blur(14px) saturate(1.2);border:1px solid rgb(102 0 5/.12);box-shadow:0 10px 30px rgb(102 0 5/.10);transition:height .35s,box-shadow .35s,background .35s}
+html:not(.m) nav.nav.nav-small .wrap{height:50px!important;grid-template-rows:50px!important;box-shadow:0 14px 34px rgb(102 0 5/.18);background:rgb(255 249 238/.92)}
+nav.nav .logo{transition:transform .3s}
+nav.nav .logo:hover{transform:rotate(-3deg) scale(1.04)}
+/* links: one baseline, sliding indicator for the section in view */
+nav.nav .links{position:relative;align-items:center}
+nav.nav .links>a,nav.nav .dd-btn{position:relative;z-index:1;display:inline-flex!important;align-items:center;gap:6px;line-height:1!important;padding:11px 15px!important;font:500 14px/1 Poppins,Arial,sans-serif!important;border-radius:999px;transition:color .25s}
+nav.nav .dd-btn:hover,nav.nav .dd-btn:focus-visible,nav.nav .dd.open .dd-btn{background:transparent!important}
+nav.nav .nav-ind{position:absolute;z-index:0;top:50%;height:36px;translate:0 -50%;border-radius:999px;background:#F4B8C1;opacity:0;transition:left .45s cubic-bezier(.3,1.3,.5,1),width .45s cubic-bezier(.3,1.3,.5,1),opacity .3s;pointer-events:none}
+nav.nav .links>a.is-on,nav.nav .dd.is-on .dd-btn{color:#660005}
+nav.nav .links .cta{margin-left:6px;box-shadow:0 6px 14px rgb(102 0 5/.25);transition:transform .25s,box-shadow .25s}
+nav.nav .links .cta:hover{transform:translateY(-2px);box-shadow:0 10px 18px rgb(102 0 5/.3)}
+nav.nav .burger{display:none}
+/* ===== phone ===== */
+html.m nav.nav{padding:8px 8px 0}
+html.m nav.nav .wrap{display:flex!important;flex-wrap:nowrap!important;height:54px!important;padding:0 6px 0 16px!important;gap:8px!important;border-radius:999px;background:rgb(255 249 238/.9);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgb(102 0 5/.12);box-shadow:0 8px 24px rgb(102 0 5/.12)}
+html.m nav.nav .logo{font-size:23px!important;margin-right:auto}
+html.m nav.nav .nav-end{order:3;display:flex;align-items:center;gap:6px}
+html.m nav.nav .cv-btn{display:none!important}
+html.m nav.nav .burger{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:50%;border:0;background:#660005;cursor:pointer;flex:none}
+html.m nav.nav .burger i{position:relative;display:block;width:18px;height:2px;background:#FFF9EE;border-radius:2px;transition:background .2s}
+html.m nav.nav .burger i::before,html.m nav.nav .burger i::after{content:"";position:absolute;left:0;width:18px;height:2px;background:#FFF9EE;border-radius:2px;transition:transform .3s,top .3s}
+html.m nav.nav .burger i::before{top:-6px}html.m nav.nav .burger i::after{top:6px}
+html.m nav.nav.menu-open .burger i{background:transparent}
+html.m nav.nav.menu-open .burger i::before{top:0;transform:rotate(45deg)}
+html.m nav.nav.menu-open .burger i::after{top:0;transform:rotate(-45deg)}
+/* the link list becomes a sheet under the bar */
+html.m nav.nav .links{order:4;position:fixed!important;left:8px!important;right:8px!important;top:70px!important;width:auto!important;margin:0!important;max-height:calc(100vh - 86px);overflow:auto!important;display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:2px!important;padding:14px!important;border-radius:24px;background:#FFF9EE;border:1px solid rgb(102 0 5/.12);box-shadow:0 24px 50px rgb(102 0 5/.25);opacity:0;visibility:hidden;transform:translateY(-12px) scale(.98);transform-origin:top center;transition:opacity .3s,transform .35s cubic-bezier(.2,.9,.3,1.2),visibility 0s .35s}
+html.m nav.nav.menu-open .links{opacity:1;visibility:visible;transform:none;transition:opacity .3s,transform .35s cubic-bezier(.2,.9,.3,1.2)}
+html.m nav.nav .links>a,html.m nav.nav .dd-btn{width:100%;justify-content:space-between;font:400 26px/1.1 "Playfair Display",Georgia,serif!important;padding:12px 10px!important;color:#660005;border-radius:14px}
+html.m nav.nav .links>a::after{content:"→";font:400 18px Poppins,sans-serif;opacity:.5}
+html.m nav.nav .dd-btn svg{width:14px;height:10px}
+html.m nav.nav .links .cta{margin:8px 0 0;justify-content:center;background:#660005;color:#FFF9EE;font:600 17px Poppins,sans-serif!important;padding:15px!important;border-radius:999px}
+html.m nav.nav .links .cta::after{display:none}
+html.m nav.nav .nav-ind{display:none}
+html.m nav.nav .dd{position:static!important;width:100%}
+html.m nav.nav .dd-menu{position:static!important;width:auto!important;max-height:none!important;box-shadow:none!important;border:0!important;background:rgb(244 184 193/.18)!important;border-radius:16px;margin:2px 0 6px;padding:6px!important;display:none!important;opacity:1!important;visibility:visible!important;transform:none!important}
+html.m nav.nav .dd.open .dd-menu{display:block!important}
+html.m nav.nav .dd-menu a{padding:9px 8px!important}
+html.m nav.nav.menu-open .links>*{animation:navIn .45s cubic-bezier(.2,.8,.2,1) backwards}
+html.m nav.nav.menu-open .links>*:nth-child(2){animation-delay:.04s}html.m nav.nav.menu-open .links>*:nth-child(3){animation-delay:.08s}html.m nav.nav.menu-open .links>*:nth-child(4){animation-delay:.12s}html.m nav.nav.menu-open .links>*:nth-child(5){animation-delay:.16s}html.m nav.nav.menu-open .links>*:nth-child(6){animation-delay:.2s}
+@keyframes navIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.nav-cv-m{display:none}
+html.m nav.nav .links .nav-cv-m{display:flex;justify-content:center;margin-top:8px;padding:14px;border-radius:999px;border:1.5px solid #660005;color:#660005;font:600 16px Poppins,sans-serif}
+html.m nav.nav .links .nav-cv-m::after{content:none}
+html.m body.menu-lock{overflow:hidden}
+@media (prefers-reduced-motion:reduce){nav.nav .nav-ind,nav.nav .links{transition:none!important}html.m nav.nav.menu-open .links>*{animation:none}}
+
+html:not(.m) nav.nav .links>a.nav-cv-m{display:none!important}
+html.m nav.nav .wrap{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:rgb(255 249 238/.96)!important}
+html.m nav.nav .links{left:8px!important;right:auto!important;width:calc(100vw - 16px)!important;max-width:none!important}
+html.m nav.nav .links>a.nav-cv-m{font:600 16px Poppins,sans-serif!important;justify-content:center;padding:14px!important;border-radius:999px}
+</style>
+<script id="nav-v2-js">
+(()=>{const nav=document.querySelector('nav.nav');if(!nav)return;const links=nav.querySelector('.links');if(!links)return;
+/* scrolled state */
+const onS=()=>nav.classList.toggle('nav-small',scrollY>40);addEventListener('scroll',onS,{passive:true});onS();
+/* sliding indicator (desktop) */
+const ind=document.createElement('span');ind.className='nav-ind';ind.setAttribute('aria-hidden','true');links.prepend(ind);
+const items=[...links.querySelectorAll(':scope > a:not(.cta), :scope > .dd')];
+const target=el=>el.classList.contains('dd')?el.querySelector('.dd-btn'):el;
+const ids={about:0,education:1,skills:2};const expIds=['work','projects','cathifood','htv','eupromia','dirtycoins','short-film'];
+let cur=-1;
+const place=i=>{items.forEach((el,k)=>el.classList.toggle('is-on',k===i));if(i<0||document.documentElement.classList.contains('m')){ind.style.opacity=0;return}
+ const t=target(items[i]).getBoundingClientRect(),l=links.getBoundingClientRect();const z=parseFloat(getComputedStyle(document.documentElement).zoom)||1;
+ ind.style.left=((t.left-l.left)/z)+'px';ind.style.width=(t.width/z)+'px';ind.style.opacity=1};
+const spy=()=>{const y=innerHeight*.35;let found=-1;
+ for(const [id,k] of Object.entries(ids)){const s=document.getElementById(id);if(s){const r=s.getBoundingClientRect();if(r.top<y&&r.bottom>y)found=k}}
+ for(const id of expIds){const s=document.getElementById(id);if(s){const r=s.getBoundingClientRect();if(r.top<y&&r.bottom>y)found=3}}
+ if(found!==cur){cur=found;place(cur)}};
+addEventListener('scroll',spy,{passive:true});addEventListener('resize',()=>place(cur));setTimeout(spy,300);
+items.forEach((el,k)=>{el.addEventListener('mouseenter',()=>place(k));el.addEventListener('mouseleave',()=>place(cur))});
+/* phone: burger + sheet */
+const end=nav.querySelector('.nav-end')||nav.querySelector('.wrap');
+const b=document.createElement('button');b.type='button';b.className='burger';b.setAttribute('aria-label','Menu');b.setAttribute('aria-expanded','false');b.innerHTML='<i></i>';end.appendChild(b);
+const cvsrc=nav.querySelector('.cv-btn');if(cvsrc){const c=document.createElement('a');c.className='nav-cv-m';c.href=cvsrc.getAttribute('href');c.target='_blank';c.rel='noopener';c.textContent=cvsrc.textContent.trim();links.appendChild(c);
+ new MutationObserver(()=>{c.textContent=cvsrc.textContent.trim()}).observe(cvsrc,{childList:true,characterData:true,subtree:true})}
+const setOpen=o=>{nav.classList.toggle('menu-open',o);b.setAttribute('aria-expanded',o);document.body.classList.toggle('menu-lock',o);if(!o){const dd=nav.querySelector('.dd');dd&&dd.classList.remove('open')}};
+b.addEventListener('click',e=>{e.stopPropagation();setOpen(!nav.classList.contains('menu-open'))});
+links.addEventListener('click',e=>{const a=e.target.closest('a');if(a&&document.documentElement.classList.contains('m'))setOpen(false)});
+document.addEventListener('click',e=>{if(nav.classList.contains('menu-open')&&!nav.contains(e.target))setOpen(false)});
+addEventListener('keydown',e=>{if(e.key==='Escape')setOpen(false)});
+})();
+</script>
 </body>
 </html>
