@@ -2952,13 +2952,13 @@ html.m .cv .cv-box.cv-plate b{font-size:max(11px,3.9cqw)!important;padding:2.4cq
 </style>
 <style id="stats-hl">
 /* highlighter behind the headline numbers in the project stat rows */
-.pj-stats>div>b{display:inline-block!important;padding:0 .12em;margin-left:-.12em;background:linear-gradient(transparent 56%,rgb(226 118 148/.5) 56% 94%,transparent 94%) no-repeat left/0% 100%;transition:background-size 1s cubic-bezier(.6,.1,.2,1) .25s}
-.pj-stats.hl-on>div>b{background-size:100% 100%}
+#cathifood .pj-stats>div>b{display:inline-block!important;padding:0 .12em;margin-left:-.12em;background:linear-gradient(transparent 56%,rgb(226 118 148/.5) 56% 94%,transparent 94%) no-repeat left/0% 100%;transition:background-size 1s cubic-bezier(.6,.1,.2,1) .25s}
+#cathifood .pj-stats.hl-on>div>b{background-size:100% 100%}
 .pj-stats.hl-on>div:nth-child(2)>b{transition-delay:.45s}.pj-stats.hl-on>div:nth-child(3)>b{transition-delay:.65s}
-@media (prefers-reduced-motion:reduce){.pj-stats>div>b{background-size:100% 100%;transition:none}}
+@media (prefers-reduced-motion:reduce){#cathifood .pj-stats>div>b{background-size:100% 100%;transition:none}}
 </style>
 <script id="stats-hl-js">
-(()=>{const rows=document.querySelectorAll('.pj-stats');if(!('IntersectionObserver' in window)){rows.forEach(r=>r.classList.add('hl-on'));return}
+(()=>{const rows=document.querySelectorAll('#cathifood .pj-stats');if(!('IntersectionObserver' in window)){rows.forEach(r=>r.classList.add('hl-on'));return}
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('hl-on');io.unobserve(e.target)}}),{threshold:.5});rows.forEach(r=>io.observe(r))})();
 </script>
 <style id="ct-sub-lines">#contact .ct-sub{max-width:620px!important}html.m #contact .ct-sub br{display:none}</style>
