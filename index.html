@@ -430,7 +430,7 @@ footer .wrap{display:flex;justify-content:center;text-align:center;gap:12px;flex
 <div class="ct-main">
 <p class="ct-script" data-vi="Hãy cùng tạo nên">Let’s make something</p>
 <p class="ct-caps"><span data-vi="NHỮNG ĐIỀU CÓ GIÁ TRỊ.">THAT COUNTS.</span><svg class="ct-squig" viewBox="0 0 300 20" fill="none" aria-hidden="true"><path d="M3 12c25-9 45 7 70 0s45-9 70 0 45 7 70-1 45-6 84 2"/></svg></p>
-<p class="ct-sub" data-vi="Sẵn sàng cho những cơ hội mới để học hỏi, phát triển và tạo ra những đóng góp có ý nghĩa.">Open to new opportunities to learn, grow, and make a meaningful contribution.</p>
+<p class="ct-sub" data-vi="Sẵn sàng cho những cơ hội mới để học hỏi, phát triển &lt;br&gt;và tạo ra những đóng góp có ý nghĩa.">Open to new opportunities to learn, grow, <br>and make a meaningful contribution.</p>
 <ul class="ct-list"><li><span>Email</span><a href="mailto:hiquynhgiang@gmail.com">hiquynhgiang@gmail.com</a></li><li><span data-vi="Điện thoại">Phone</span><a href="tel:+84368452452">(+84) 368 452 452</a></li><li><span>Based in</span><b>Ho Chi Minh City</b></li></ul>
 <nav class="ct-social" aria-label="Social profiles"><a href="https://www.facebook.com/quynhgiang24/" target="_blank" rel="noopener">Facebook <span aria-hidden="true">↗</span></a><a href="https://www.linkedin.com/in/giang-pham-946927436" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a><a class="ct-cv" href="cv/CV_PhamThiQuynhGiang_Marketing.pdf" target="_blank" rel="noopener">View CV <span aria-hidden="true">↗</span></a></nav>
 </div>
@@ -2961,5 +2961,6 @@ html.m .cv .cv-box.cv-plate b{font-size:max(11px,3.9cqw)!important;padding:2.4cq
 (()=>{const rows=document.querySelectorAll('.pj-stats');if(!('IntersectionObserver' in window)){rows.forEach(r=>r.classList.add('hl-on'));return}
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('hl-on');io.unobserve(e.target)}}),{threshold:.5});rows.forEach(r=>io.observe(r))})();
 </script>
+<style id="ct-sub-lines">#contact .ct-sub{max-width:620px!important}html.m #contact .ct-sub br{display:none}</style>
 </body>
 </html>
