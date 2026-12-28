@@ -2656,5 +2656,46 @@ html.m #contact .ct-inv{grid-template-columns:1fr!important;min-height:0}
 #contact .ct-inv{padding-top:70px!important}
 #contact .ct-swash{margin:-4px auto 0!important;width:70%}
 </style>
+<style id="anim-all">
+/* entrance animations across the portfolio (each element animates once as it scrolls in) */
+[data-an]:not(.an-on){opacity:0}
+[data-an].an-on{animation-duration:.85s;animation-timing-function:cubic-bezier(.2,.8,.2,1);animation-fill-mode:backwards;animation-delay:var(--ad,0s)}
+[data-an=up].an-on{animation-name:anUp}
+[data-an=left].an-on{animation-name:anLeft}
+[data-an=pop].an-on{animation-name:anPop;animation-duration:.6s;animation-timing-function:cubic-bezier(.3,1.6,.5,1)}
+[data-an=drop].an-on{animation-name:anDrop;animation-duration:1.1s;animation-timing-function:cubic-bezier(.3,1.35,.5,1)}
+[data-an=stamp].an-on{animation-name:anStamp;animation-duration:.6s;animation-timing-function:cubic-bezier(.3,1.6,.5,1)}
+[data-an=zoom].an-on{animation-name:anZoom;animation-duration:1s}
+@keyframes anUp{from{opacity:0;transform:translateY(34px)}to{opacity:1;transform:none}}
+@keyframes anLeft{from{opacity:0;transform:translateX(-40px)}to{opacity:1;transform:none}}
+@keyframes anPop{0%{opacity:0;transform:scale(.5)}100%{opacity:1;transform:none}}
+@keyframes anDrop{0%{opacity:0;transform:translateY(-110px) rotate(-10deg)}60%{opacity:1;transform:translateY(6px) rotate(2deg)}100%{transform:none}}
+@keyframes anStamp{0%{opacity:0;transform:scale(2) rotate(-30deg)}100%{opacity:1;transform:none}}
+@keyframes anZoom{0%{opacity:0;transform:scale(.9) translateY(30px)}100%{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){[data-an]{opacity:1!important;animation:none!important}}
+</style>
+<script id="anim-all-js">
+(()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window))return;
+const plan=[
+ ['.chap','left',0],
+ ['#about .pol-wrap','drop',0],['#about .ab-copy > *','up',.12],['#about .facts > *','pop',.12],['#about .pull','up',0],
+ ['#education .edu','up',0],['#education .edu-seal','stamp',0],['#education .tl > *','left',.15],['#education .hls > *','up',.12],
+ ['#skills .sk2','up',.12],['#skills .sk2-chips > *','pop',.05],['#skills .tl-tile','pop',.04],['#skills .sk2-note','up',.12],['#skills .sk2-lead','up',0],
+ ['#work .ov-tags > *','pop',.07],['#work .ov-lead','up',0],
+ ['.ctf-stage','zoom',0],['.ctf-hero','pop',0],['.pj-chips > *','pop',.06],['.zx-rolerow','up',0],['.pj-lead','up',0]
+];
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('an-on');io.unobserve(e.target)}}),{threshold:.15,rootMargin:'0px 0px -6% 0px'});
+const seen=new Set();
+plan.forEach(([sel,an,st])=>{const groups=new Map();
+ document.querySelectorAll(sel).forEach(el=>{if(seen.has(el)||el.closest('header,#contact')||el.hasAttribute('data-an'))return;
+  const r=el.getBoundingClientRect();if(!r.width&&!r.height)return;
+  seen.add(el);const g=el.parentElement;const i=groups.get(g)||0;groups.set(g,i+1);
+  el.setAttribute('data-an',an);el.style.setProperty('--ad',(i*st).toFixed(2)+'s');io.observe(el);
+  el.addEventListener('animationend',ev=>{if(ev.target===el&&ev.animationName.startsWith('an')){el.removeAttribute('data-an');el.classList.remove('an-on')}});
+ })});
+/* anything already scrolled past on load (deep links) shows at once */
+requestAnimationFrame(()=>document.querySelectorAll('[data-an]').forEach(el=>{if(el.getBoundingClientRect().bottom<0){el.removeAttribute('data-an')}}));
+})();
+</script>
 </body>
 </html>
