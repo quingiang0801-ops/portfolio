@@ -2705,7 +2705,7 @@ requestAnimationFrame(()=>document.querySelectorAll('[data-an]').forEach(el=>{if
 @keyframes dcLift{0%,100%{translate:0 0}50%{translate:0 -5px}}
 @keyframes dcPin{0%,100%{transform:rotate(0)}50%{transform:rotate(10deg)}}
 @keyframes dcNote{0%,100%{transform:rotate(0)}50%{transform:rotate(-1.4deg) translateY(-3px)}}
-@keyframes dcNum{0%,100%{transform:none}50%{transform:translateY(-8px) rotate(-3deg)}}
+@keyframes dcNum{0%,100%{transform:none}50%{transform:translateY(4px) rotate(-3deg)}}
 @keyframes dcClip{0%,100%{transform:rotate(0)}50%{transform:rotate(7deg)}}
 @keyframes dcShine{0%,62%{background-position:130% 0}100%{background-position:-60% 0}}
 @keyframes dcGlow{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.12);opacity:.75}}
@@ -2963,5 +2963,8 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.targ
 </script>
 <style id="ct-sub-lines">#contact .ct-sub{max-width:620px!important}html.m #contact .ct-sub br{display:none}</style>
 <style id="no-arrows">nav.nav .cv-btn::after{content:none!important;display:none!important}</style>
+<style id="pj-num-room">/* keep the big project numbers fully inside their section */
+#cathifood .pj-num,#eupromia .pj-num,#dirtycoins .pj-num,#short-film .pj-num{translate:0 22px}
+</style>
 </body>
 </html>
