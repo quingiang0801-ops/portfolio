@@ -2627,7 +2627,7 @@ const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){c.cla
 <script id="contact-sign-js">
 (()=>{const sig=document.querySelector('#contact .ct-sig');if(!sig)return;
 sig.style.cursor='default';
-sig.addEventListener('mouseenter',()=>{if(sig.classList.contains('ct-re'))return;sig.classList.add('ct-re');setTimeout(()=>sig.classList.remove('ct-re'),1300)})})();
+})();
 </script>
 <style id="contact-calm">
 /* calmer contact: thin dividers instead of sparkles, signature anchored bottom-right */
@@ -2835,5 +2835,19 @@ document.addEventListener('click',e=>{if(nav.classList.contains('menu-open')&&!n
 addEventListener('keydown',e=>{if(e.key==='Escape')setOpen(false)});
 })();
 </script>
+<style id="contact-calm-in">
+/* calmer entrance: everything rises softly in reading order, no wipes/stamps/pops */
+@keyframes ctSoft{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.ct-go .ct-script,.ct-go .ct-caps,.ct-go .ct-sub,.ct-go .ct-list li,.ct-go .ct-social a,.ct-go .ct-with,.ct-go .ct-sig{animation:ctSoft .9s cubic-bezier(.2,.7,.2,1) backwards!important}
+.ct-go .ct-script{animation-delay:.05s!important}
+.ct-go .ct-caps{animation-delay:.2s!important}
+.ct-go .ct-sub{animation-delay:.35s!important}
+.ct-go .ct-list li{animation-delay:.5s!important}
+.ct-go .ct-social a{animation-delay:.65s!important}
+.ct-go .ct-with,.ct-go .ct-sig{animation-delay:.8s!important}
+.ct-go .ct-swash path{animation:ctSwash 1s ease 1.3s forwards!important}
+#contact .rv .ct-squig path,#contact .ct-squig path{transition-delay:.6s!important}
+#contact .ct-sig.ct-re{animation:none!important}
+</style>
 </body>
 </html>
