@@ -2873,7 +2873,7 @@ html.m #about .pol-wrap{max-width:86%!important;zoom:.8}
 /* education: timeline reads top-to-bottom instead of three squeezed columns */
 html.m #education .tl{display:flex!important;flex-direction:column!important;gap:14px!important;padding-left:22px!important;position:relative}
 html.m #education .tl::before{content:"";position:absolute!important;left:6px!important;top:8px!important;bottom:8px!important;width:2px!important;height:auto!important;right:auto!important;background:#660005!important;opacity:.6}
-html.m #education .tl>div{display:grid!important;grid-template-columns:62px 1fr;align-items:baseline;gap:10px;position:relative;text-align:left!important;width:auto!important;padding:0 0 0 22px!important}
+html.m #education .tl>div{display:grid!important;grid-template-columns:54px 1fr;align-items:baseline;gap:10px;position:relative;text-align:left!important;width:auto!important;padding:0 0 0 22px!important}
 html.m #education .tl>div::before{left:-22px!important;top:6px!important;margin:0!important;position:absolute!important}
 html.m #education .tl b{font-size:20px!important;margin:0!important}
 html.m #education .tl span{font-size:13.5px!important;line-height:1.45!important;margin:0!important}
@@ -2888,6 +2888,14 @@ html.m .pcs-hint i{font-style:normal;animation:pcsNudge 1.4s ease-in-out infinit
 html.m #contact .ct-social{flex-wrap:nowrap!important;gap:8px!important;justify-content:center}
 html.m #contact .ct-social a{padding:9px 12px!important;font-size:14px!important;white-space:nowrap}
 html.m #contact .ct-script{font-size:46px!important}
+</style>
+<style id="edu-phone-fix">
+/* phone: degree title fits the card, years on one line, dots centred on the line */
+html.m #education .deg h3{font-size:clamp(24px,7.4vw,32px)!important;line-height:1.1!important;overflow-wrap:break-word;hyphens:manual;max-width:100%}
+html.m #education .deg-row{flex-wrap:wrap;gap:12px 14px!important;align-items:center}
+html.m #education .yr{white-space:nowrap!important;font-size:clamp(24px,7.6vw,32px)!important;line-height:1.1!important}
+html.m #education .tl::before{left:8px!important;width:2px!important}
+html.m #education .tl>div::before{left:-22px!important;width:18px!important;height:18px!important;transform:none!important;translate:0 0!important}
 </style>
 </body>
 </html>
