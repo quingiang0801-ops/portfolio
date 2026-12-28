@@ -2921,5 +2921,15 @@ new MutationObserver(run).observe(document.documentElement,{attributes:true,attr
 document.querySelectorAll('.pj-title').forEach(t=>new MutationObserver(run).observe(t,{childList:true,characterData:true,subtree:true}));
 })();
 </script>
+<style id="sf-card-phone">
+/* phone: film card stacks "Best Sound" above the premiere date */
+html.m #short-film .eu-bigs{flex-direction:column!important;align-items:stretch!important;gap:0!important}
+html.m #short-film .eu-bigs .ctf-big{flex:none!important}
+html.m #short-film .eu-bigs .ctf-big+.ctf-big{border-left:0!important;margin:14px 0 0!important;padding:14px 0 0!important;border-top:1.5px dashed rgb(244 184 193/.6)}
+html.m #short-film .eu-bigs .ctf-big b{font-size:34px!important;white-space:nowrap!important}
+html.m #short-film .eu-bigs .ctf-big:first-child b{white-space:normal!important}
+html.m #eupromia .eu-bigs .ctf-big b{font-size:clamp(30px,9vw,40px)!important}
+html.m #eupromia .eu-small{gap:8px!important}
+</style>
 </body>
 </html>
