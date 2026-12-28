@@ -2897,5 +2897,29 @@ html.m #education .yr{white-space:nowrap!important;font-size:clamp(24px,7.6vw,32
 html.m #education .tl::before{left:8px!important;width:2px!important}
 html.m #education .tl>div::before{left:-22px!important;width:18px!important;height:18px!important;transform:none!important;translate:0 0!important}
 </style>
+<style id="pj-title-phone">
+/* phone: project titles fit the screen and the highlight follows each line of text */
+html.m .pj-title,html.m #projects .zx-head .pj-title,html.m .ctf-head .pj-title{white-space:normal!important;display:inline!important;line-height:1.08!important;margin:0!important;padding:0 .04em!important;
+ background:linear-gradient(transparent 70%,rgb(244 184 193/.8) 70% 92%,transparent 92%)!important;-webkit-box-decoration-break:clone;box-decoration-break:clone;overflow-wrap:normal;word-break:normal}
+html.m .pj-title::after,html.m .pj-title::before{display:none!important}
+html.m .pj-title.fx-h{clip-path:none!important}
+html.m .pj-title + *{margin-top:16px!important}
+</style>
+<script id="pj-title-phone-js">
+(()=>{const isM=()=>document.documentElement.classList.contains('m');
+const cv=document.createElement('canvas').getContext('2d');
+const fit=()=>document.querySelectorAll('.pj-title').forEach(t=>{
+ if(!isM()){t.style.removeProperty('font-size');return}
+ const box=(t.closest('.pj-info,.ctf-head,.zx-head')||t.parentElement);const w=box.clientWidth-8;if(!w)return;
+ const cs=getComputedStyle(t);const base=50;cv.font=`${cs.fontStyle} ${cs.fontWeight} ${base}px ${cs.fontFamily}`;
+ const ls=parseFloat(cs.letterSpacing)||0;
+ const widest=Math.max(...t.textContent.trim().split(/\s+/).map(wd=>cv.measureText(wd).width+wd.length*ls*(base/parseFloat(cs.fontSize))));
+ const fs=Math.min(base,Math.floor(base*w/widest*10)/10);t.style.setProperty('font-size',fs+'px','important')});
+const run=()=>requestAnimationFrame(fit);
+addEventListener('resize',run);document.fonts&&document.fonts.ready.then(run);run();
+new MutationObserver(run).observe(document.documentElement,{attributes:true,attributeFilter:['lang','class']});
+document.querySelectorAll('.pj-title').forEach(t=>new MutationObserver(run).observe(t,{childList:true,characterData:true,subtree:true}));
+})();
+</script>
 </body>
 </html>
