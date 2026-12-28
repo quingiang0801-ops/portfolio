@@ -2646,5 +2646,15 @@ html.m #contact .ct-main,html.m #contact .ct-side{grid-column:auto}
 html.m #contact .ct-list li+li::before{display:none!important}
 html.m #contact .ct-inv{grid-template-columns:1fr!important;min-height:0}
 </style>
+<style id="contact-balance">
+/* one centred column: signature sits under the buttons */
+#contact .ct-inv{display:flex!important;flex-direction:column;align-items:center;justify-content:center;min-height:560px}
+#contact .ct-main{grid-column:auto;width:100%;max-width:760px}
+#contact .ct-side{grid-column:auto;min-height:0!important;align-self:center!important;align-items:center!important;justify-content:center!important;margin-top:34px}
+#contact .ct-sign{align-items:center!important;text-align:center!important;translate:0 0!important}
+#contact .ct-with{margin-bottom:4px}
+#contact .ct-inv{padding-top:70px!important}
+#contact .ct-swash{margin:-4px auto 0!important;width:70%}
+</style>
 </body>
 </html>
